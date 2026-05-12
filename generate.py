@@ -262,24 +262,65 @@ def render(template_path: str, colors: dict, images: ImageRenderer) -> str:
 
 # ── Font test ──────────────────────────────────────────────────────────────────
 
+# Planned FA4.7 glyphs, label → char. Used by --test-font before the template
+# has images.generate() calls, and as a reference for template authoring.
+_PLANNED_GLYPHS: dict[str, str] = {
+    "heart":          "",  # fa-heart
+    "heart-o":        "",  # fa-heart-o
+    "times":          "",  # fa-times (close ×)
+    "minus":          "",  # fa-minus
+    "win-max":        "",  # fa-window-maximize
+    "win-restore":    "",  # fa-window-restore
+    "question":       "",  # fa-question-circle
+    "angle-left":     "",  # fa-angle-left
+    "angle-right":    "",  # fa-angle-right
+    "stop":           "",  # fa-stop
+    "refresh":        "",  # fa-refresh
+    "plus":           "",  # fa-plus
+    "bookmark":       "",  # fa-bookmark
+    "th":             "",  # fa-th (grid)
+    "music":          "",  # fa-music
+    "headphones":     "",  # fa-headphones
+    "download":       "",  # fa-download
+    "inbox":          "",  # fa-inbox
+    "history":        "",  # fa-history
+    "list":           "",  # fa-list
+    "random":         "",  # fa-random (shuffle)
+    "play":           "",  # fa-play
+    "podcast":        "",  # fa-podcast
+    "radio-tower":    "",  # fa-broadcast-tower
+    "search":         "",  # fa-search
+    "calendar":       "",  # fa-calendar
+    "video":          "",  # fa-video-camera
+    "save":           "",  # fa-save (floppy)
+    "check":          "",  # fa-check
+    "spinner":        "",  # fa-spinner
+    "user":           "",  # fa-user
+}
+
 
 def render_font_test(
     template_path: str, font_path: str, colors: dict, out_path: str
 ) -> None:
-    """Render a preview grid of every glyph used in the template."""
+    """Render a preview grid of glyphs.
+
+    Uses glyphs found via images.generate() in the template when available,
+    otherwise falls back to _PLANNED_GLYPHS.
+    """
     from PIL import Image, ImageDraw, ImageFont
 
     content = Path(template_path).read_text(encoding="utf-8")
-    glyphs = sorted(set(re.findall(r'images\.generate\("([^"]+)"', content)))
+    template_glyphs = sorted(set(re.findall(r'images\.generate\("([^"]+)"', content)))
 
-    if not glyphs:
-        print("No images.generate() calls found in template.", file=sys.stderr)
-        return
+    if template_glyphs:
+        glyph_items = [(g, g) for g in template_glyphs]
+    else:
+        glyph_items = [(label, ch) for label, ch in _PLANNED_GLYPHS.items()]
 
     cell_w, cell_h = 56, 56
     label_h = 14
     cols = 8
-    rows = (len(glyphs) + cols - 1) // cols
+    rows = (len(glyph_items) + cols - 1) // cols
     img_w = cols * cell_w
     img_h = rows * (cell_h + label_h) + 8
 
@@ -296,7 +337,7 @@ def render_font_test(
     except Exception:
         label_font = ImageFont.load_default()
 
-    for i, glyph in enumerate(glyphs):
+    for i, (label, glyph) in enumerate(glyph_items):
         col = i % cols
         row = i // cols
         cx = col * cell_w
@@ -307,11 +348,10 @@ def render_font_test(
         gy = cy + (cell_h - (bbox[3] - bbox[1])) // 2 - bbox[1]
         draw.text((gx, gy), glyph, fill=(r_fg, g_fg, b_fg), font=glyph_font)
 
-        cp = f"U+{ord(glyph):04X}" if len(glyph) == 1 else repr(glyph)
-        draw.text((cx + 2, cy + cell_h + 1), cp, fill=(r_fg, g_fg, b_fg), font=label_font)
+        draw.text((cx + 2, cy + cell_h + 1), label[:10], fill=(r_fg, g_fg, b_fg), font=label_font)
 
     img.save(out_path)
-    print(f"Font test → {out_path}  ({len(glyphs)} unique glyphs)", file=sys.stderr)
+    print(f"Font test → {out_path}  ({len(glyph_items)} glyphs)", file=sys.stderr)
 
 
 # ── Template extraction ────────────────────────────────────────────────────────

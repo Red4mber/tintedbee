@@ -4,3 +4,4 @@ colorschemes/*
 !colorschemes/oxocarbon-dark.yaml
 images/*
 !images/SplashScreen.png
+test.png
