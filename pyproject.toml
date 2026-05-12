@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tinted-bee"
+version = "0.1.0"
+description = "MusicBee skin generator — renders Jinja2 templates with base16 palettes and auto-generated images"
+requires-python = ">=3.10"
+dependencies = [
+    "jinja2>=3.1",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "fonttools",   # glyph codepoint inspection
+]
+
+[project.scripts]
+tinted-bee = "generate:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["generate.py", "TintedBee.xml.j2", "colorschemes/", "images/"]
