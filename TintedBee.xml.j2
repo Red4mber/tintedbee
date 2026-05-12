@@ -1,0 +1,1523 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+
+<!-- Carbonbee - Oxocarbon Dark skin for MusicBee           -->
+<!-- Palette: Base16 Oxocarbon Dark by Nyoom-Engineering    -->
+<!--                                                        -->
+<!--     bg_deep     =   22, 22, 22  =  #161616                   -->
+<!--     bg_base     =   38, 38, 38  =  #262626                   -->
+<!--     bg_elevated =   57, 57, 57  =  #393939                   -->
+<!--     bg_subtle   =   82, 82, 82  =  #525252                   -->
+<!--     fg_dim      =  221,225,230  =  #dde1e6                   -->
+<!--     fg_main     =  242,244,248  =  #f2f4f8                   -->
+<!--     fg_bright   =  255,255,255  =  #ffffff                   -->
+<!-- accent_teal     =    8,189,186  =  #08bdba                   -->
+<!-- accent_cyan     =   61,219,217  =  #3ddbd9                   -->
+<!-- accent_blue     =  120,169,255  =  #78a9ff                   -->
+<!-- accent_pink     =  238, 83,150  =  #ee5396                   -->
+<!-- accent_blue2    =   51,177,255  =  #33b1ff                   -->
+<!-- accent_pink2    =  255,126,182  =  #ff7eb6                   -->
+<!-- accent_green    =   66,190,101  =  #42be65                   -->
+<!-- accent_purple   =  190,149,255  =  #be95ff                   -->
+<!-- accent_lblue    =  130,207,255  =  #82cfff                   -->
+
+<colours id="Default">
+
+<!-- Titlebar & Window -->
+<element id="TitlebarActiveForeColour" bg="{{ fg_bright }}" />
+<element id="TitlebarInactiveForeColour" bg="{{ fg_dim }}" />
+<element id="ApplicationBackColour" bg="{{ bg_deep }}" />
+<element id="WindowBackColour" bg="{{ bg_deep }}" />
+
+<!-- Menu button & header bar -->
+<element
+            id="MenuButton.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="MenuIcon" fg="{{ accent_teal }}" />
+<element
+            id="HeaderBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Menu commands -->
+<element id="Menu.CommandButton.Default" fg="{{ fg_main }}" />
+<element
+            id="Menu.CommandButton.Selected"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_purple }}"
+        />
+
+<!-- Dropdown menus -->
+<element
+            id="Menu.DropDown.Default"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Menu.DropDown.Highlight" bg="{{ bg_deep }}" bdr="{{ accent_purple }}" />
+<element id="Menu.DropDown.Disabled" fg="{{ bg_subtle }}" />
+<element id="Menu.DropDown.HighlightText" fg="{{ accent_purple }}" />
+<element id="Menu.DropDownCheckBox.Default" bg="{{ bg_deep }}" />
+<element id="Menu.DropDownCheckBox.Highlight" bg="{{ bg_deep }}" bdr="{{ accent_purple }}" />
+<element id="Menu.DropDownCheckBoxBorder.Default" bdr="{{ bg_base }}" />
+<element id="Menu.DropDownCheckBoxBorder.Highlight" bdr="{{ accent_purple }}" />
+<element id="Menu.DropDownCheckBoxImage" fg="{{ accent_teal }}" />
+<element id="Menu.DropDownMargin" bg="{{ bg_deep }}" />
+<element id="Menu.DropDownSeparator" bg="{{ bg_deep }}" />
+<element
+            id="Menu.ParentItem.Highlight"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Menu.ParentItem.Pressed"
+            bg="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element id="MenuBar.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Menu.Header" bg="{{ bg_deep }}" fg="{{ accent_teal }}" />
+
+<!-- Library filter tick -->
+<element id="LibraryFilterTick" fg="{{ accent_teal }}" />
+
+<!-- Caption bar -->
+<element id="CaptionBar.HeaderControl.Default" fg="{{ fg_dim }}" />
+<element id="CaptionBar.HeaderControl.Disabled" fg="{{ bg_subtle }}" />
+<element id="CaptionBar.CommandButtonOverride" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="CaptionBar.CommandIconOverride" fg="{{ accent_teal }}" />
+<element
+            id="CaptionBar.SearchBox.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="CaptionBar.SearchBox.Lowlight" fg="{{ fg_dim }}" />
+<element
+            id="CaptionBar.SearchBox.NotActivated"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Preferences panel -->
+<element id="PreferencesPanel.Default" bg="{{ bg_deep }}" bdr="{{ bg_deep }}" />
+
+<!-- Inline menu bar -->
+<element id="InlineMenuBar.Default" fg="{{ fg_dim }}" />
+<element
+            id="InlineMenu.ParentItem.Highlight"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="InlineMenu.ParentItem.Pressed"
+            bg="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+
+<!-- Tag editor -->
+<element
+            id="TagEditorPanel.Header"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="TagEditorPanel.MenuLine" bg="{{ bg_deep }}" />
+<element id="TagEditorPanel.FaintLine" bg="{{ bg_deep }}" />
+<element id="TagEditorWindowBackground" bg="{{ bg_deep }}" />
+<element id="VerticalTagEditor" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element
+            id="InputPanel.Default"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="InputPanel.Highlight" fg="{{ fg_bright }}" />
+<element id="InputPanel.Prompt" fg="{{ fg_dim }}" />
+
+<!-- A-Z bar -->
+<element id="AzBar.Default" fg="{{ fg_dim }}" />
+<element id="AzBar.Lowlight" fg="{{ bg_subtle }}" />
+
+<!-- Content: Album & Tracks -->
+<element id="Content[AlbumAndTracks].Header" fg="{{ accent_teal }}" />
+<element id="Content[AlbumAndTracks].SubHeader" fg="{{ fg_dim }}" />
+<element
+            id="Content[AlbumAndTracks].ArtistSplitterLine"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+<element
+            id="Content[AlbumAndTracks].ArtistSplitterLineLR"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+<element id="Content[AlbumAndTracks].ArtworkText" fg="{{ fg_dim }}" />
+<element id="Content[AlbumAndTracks].ItemSeparatorLine" fg="{{ bg_deep }}" />
+<element id="Content[AlbumAndTracks].GridHeaderSplitterLine" bg="{{ bg_base }}" />
+<element id="Content[AlbumAndTracks].GridTrackSplitterLine" bg="{{ bg_deep }}" />
+
+<!-- Content: Artwork view -->
+<element id="Content[Artwork].GroupingHeader" fg="{{ fg_dim }}" />
+<element id="Content[Artwork].SplitterLine" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="Content[Artwork].Body.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element id="Content[Artwork].Body.Highlight" bg="{{ accent_purple }}" />
+<element id="Content[Artwork].Body.Lowlight" bg="{{ bg_deep }}" />
+<element id="Content[Artwork].ArtworkText" bg="{{ bg_deep }}" fg="{{ fg_dim }}" />
+<element
+            id="Content[Artwork].HeaderControl.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Content[Artwork].ScrollBarBackground"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+<element
+            id="Content[Artwork].ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Content[Artwork].ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Content[Artwork].ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_teal }}"
+        />
+<element
+            id="Content[Artwork].Expanded"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+        />
+<element
+            id="Content[Artwork].Expanded.Highlight"
+            bg="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+        />
+<element
+            id="Content[Artwork].Expanded.Lowlight"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+        />
+<element
+            id="Content[Artwork].GroupingHeaderFile"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+        />
+
+<!-- Content: Track Detail -->
+<element
+            id="Content[TrackDetail].Body.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Content[TrackDetail].ListAlternating.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+<element
+            id="Content[TrackDetail].Body.Highlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            fg2="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Content[TrackDetail].Body.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            fg2="{{ fg_dim }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="Content[TrackDetail].Body.Disabled" fg="{{ bg_subtle }}" />
+<element id="Content[TrackDetail].ListAlternating.Disabled" fg="{{ bg_subtle }}" />
+<element
+            id="Content[TrackDetail].Body.ListHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Content[TrackDetail].ItemSeparatorLine"
+            fg="{{ bg_elevated }}"
+            fg2="{{ bg_elevated }}"
+        />
+<element id="Content[TrackDetail].Header" fg="{{ accent_teal }}" />
+<element id="Content[TrackDetail].HeaderLine" bg="{{ accent_teal }}" bg2="{{ accent_teal }}" />
+
+<!-- Panel scrollbars -->
+<element id="Panel.ScrollBarBackground.Default" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="Panel.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Panel.ScrollBar.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Panel.ScrollBarThumb.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_teal }}"
+        />
+
+<!-- Misc controls -->
+<element id="Controls.AlbumThumb" fg="{{ accent_purple }}" />
+<element id="Controls.GenreThumb" fg="{{ accent_purple }}" />
+<element id="Controls.ArtworkFrame" bdr="{{ bg_subtle }},111" />
+
+<!-- Buttons -->
+<element
+            id="Controls.Button.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Controls.Button.Highlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Controls.Button.Disabled"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ bg_subtle }}"
+            bdr="{{ bg_deep }}"
+        />
+
+<!-- Arrows -->
+<element id="Controls.Arrow.Default" fg="{{ fg_dim }}" />
+<element id="Controls.Arrow.Highlight" fg="{{ fg_bright }}" />
+<element id="Controls.Arrow.Disabled" fg="{{ bg_subtle }}" />
+
+<!-- Counter & badges -->
+<element id="Controls.Counter" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" fg="{{ accent_teal }}" />
+<element
+            id="Controls.DropdownButton.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Controls.DropdownButton.Disabled"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ bg_subtle }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="Controls.FaintLine" bg="{{ bg_deep }}" />
+
+<!-- Panel layout picker -->
+<element id="Controls.PanelLayoutArea" bg="{{ bg_deep }}" />
+<element
+            id="Controls.PanelLayoutIcon.Outline"
+            fg="{{ fg_dim }}"
+            fg2="{{ fg_main }}"
+        />
+<element id="Controls.PanelLayoutIcon.Fill" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+
+<!-- Drag-drop indicators -->
+<element id="Controls.DropAreaIndicator" fg="{{ accent_pink }}" />
+<element id="Controls.DropRowIndicator" fg="{{ accent_pink }}" />
+
+<!-- Tick / checkbox -->
+<element id="Controls.LargeTickBoxFill" bg="{{ bg_deep }}" bdr="{{ bg_base }}" />
+
+<!-- Subscription / episode -->
+<element id="Controls.SubscriptionCounter" bg="{{ bg_deep }}" fg="{{ accent_pink }}" />
+<element id="Controls.EpisodeNotPlayed" bg="{{ bg_deep }}" />
+<element id="Controls.EpisodeDownloading" fg="{{ accent_teal }}" />
+
+<!-- Input controls -->
+<element
+            id="Controls.InputControl.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Controls.InputControl.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Controls.InputControl.Disabled"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ bg_subtle }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Controls.InputControl.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Controls.InputControl.Modified"
+            fg="{{ accent_pink2 }}"
+            bdr="{{ accent_pink2 }}"
+        />
+
+<!-- List header -->
+<element
+            id="Controls.ListHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Radio buttons -->
+<element id="Controls.RadioButton.Default" bg="{{ accent_teal }}" bdr="{{ accent_purple }}" />
+<element id="Controls.RadioButton.Disabled" bg="{{ bg_elevated }}" />
+
+<!-- Control scrollbars -->
+<element
+            id="Controls.ScrollBarBackground.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+<element
+            id="Controls.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Controls.ScrollBar.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Controls.ScrollBarThumb.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_teal }}"
+        />
+
+<!-- Search boxes -->
+<element id="Controls.SearchBox.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Controls.SearchBox.Lowlight" bg="{{ bg_deep }}" fg="{{ fg_dim }}" />
+<element id="Controls.SearchBoxSplitter" bg="{{ bg_deep }}" />
+<element
+            id="Panel.SearchBox.NotActivated"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Panel.SearchBox" bdr="{{ bg_base }}" />
+<element id="Controls.SearchBoxPTop.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element
+            id="Controls.SearchBoxPTop.NotActivated"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Controls.FindButton.Default" bg="{{ bg_deep }}" fg="{{ accent_teal }}" />
+
+<!-- Sliders -->
+<element id="Controls.SliderButton.Default" bg="{{ bg_deep }}" bdr="{{ accent_teal }}" />
+<element id="Controls.SliderButton.Disabled" bg="{{ bg_deep }}" bdr="{{ bg_base }}" />
+<element id="Controls.SliderBar.Default" fg="{{ accent_pink }}" />
+<element id="Controls.SliderBar.Disabled" fg="{{ bg_deep }}" />
+
+<!-- Star rating (controls) -->
+<element
+            id="Controls.StarRating.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            fg2="{{ bg_subtle }}"
+            bdr="{{ bg_deep }}"
+        />
+
+<!-- Tab headers -->
+<element id="Controls.TabHeader.Default" bg="{{ bg_deep }}" fg="{{ fg_dim }}" />
+<element
+            id="Controls.TabHeader.Highlight"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_purple }}"
+        />
+<element id="Controls.TabHeader.Inactive" bdr="{{ bg_base }}" />
+<element id="Controls.TabBody.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Controls.TabBody.Disabled" fg="0,200,0" />
+
+<!-- Tickets button -->
+<element id="Controls.TicketsButton.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+
+<!-- Vertical menus -->
+<element
+            id="Controls.VerticalMenu.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Controls.VerticalMenu.Highlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Controls.VerticalMenu.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Controls.DropdownButton.Highlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="Controls.CheckBoxInList"
+            bdr="{{ bg_base }}"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+
+<!-- Toolbar body -->
+<element id="Toolbar.Body" bg="{{ bg_deep }}" />
+
+<!-- Field selector scrollbar -->
+<element
+            id="FieldSelector.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+
+<!-- Filter panel -->
+<element
+            id="FilterPanel.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+        />
+<element
+            id="FilterPanel.ListAlternating.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            fg2="{{ fg_dim }}"
+        />
+<element
+            id="FilterPanel.Highlight"
+            bg="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+            bdr="{{ accent_purple }}"
+        />
+<element
+            id="FilterPanel.Lowlight"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="FilterPanel.ScrollBarBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="FilterPanel.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="FilterPanel.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="FilterPanel.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Column browser -->
+<element
+            id="ColumnBrowser.ListHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="ColumnBrowser.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element
+            id="ColumnBrowser.ListAlternating.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+<element
+            id="ColumnBrowser.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="ColumnBrowser.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="ColumnBrowser.ScrollBarBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="ColumnBrowser.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="ColumnBrowser.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="ColumnBrowser.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="ColumnBrowser.BottomBorderLine" bdr="{{ bg_deep }}" />
+
+<!-- Panel command overrides -->
+<element id="Panel.CommandButtonOverride" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Panel.CommandIconOverride" fg="{{ accent_teal }}" />
+
+<!-- Panel body -->
+<element
+            id="Panel.Body.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="Panel.Body.Highlight" bg="{{ accent_purple }}" fg="{{ bg_deep }}" />
+<element id="Panel.Body.Lowlight" bg="{{ bg_deep }}" fg="{{ accent_purple }}" />
+
+<!-- Panel header -->
+<element id="Panel.Header.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Panel.HeaderButtonOverride.Default" fg="{{ fg_dim }}" />
+<element
+            id="Panel.HeaderButtonOverride.Highlight"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_cyan }}"
+        />
+<element id="Panel.HeaderButtonOverride.Disabled" fg="{{ bg_subtle }}" />
+<element id="Panel.HeaderControl.Default" fg="{{ fg_main }}" />
+
+<!-- Panel child body -->
+<element
+            id="Panel.ChildBody.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element
+            id="Panel.ChildBody.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            fg2="{{ bg_subtle }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Panel.ChildBody.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ bg_subtle }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Panel.ChildBody.ScrollBarBackground"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="0,255,2"
+            fg2="255,255,5"
+            bdr="0,255,15"
+        />
+<element
+            id="Panel.ChildBody.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="0,255,2"
+            fg2="255,255,4"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Panel.ChildBody.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="0,255,8"
+            fg2="255,255,3"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="Panel.ChildBody.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="Panel.ChildHeader.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Panel.ChildHeader.Default.Border2" fg="{{ bg_subtle }}" />
+
+<!-- Track info panel -->
+<element
+            id="TrackInfoPanel.PanelHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element
+            id="TrackInfoPanel.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element id="TrackInfoPanel.ScrollBarBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="TrackInfoPanel.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="TrackInfoPanel.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="TrackInfoPanel.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="TrackInfoPanel.TabButton.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+<element id="TrackInfoPanel.TabButton.Default.Border2" fg="{{ bg_subtle }}" />
+
+<!-- Panel tab button -->
+<element
+            id="Panel.TabButton.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+
+<!-- Heart / love icons -->
+<element id="Panel.NotLovedIcon.Highlight" fg="{{ accent_pink }}" fg2="{{ fg_dim }}" />
+<element id="Panel.NotLovedIcon.Lowlight" fg2="{{ fg_dim }}" />
+<element id="Panel.LovedIcon.Lowlight" fg="{{ accent_pink }}" />
+
+<!-- Panel section headers -->
+<element
+            id="Panel.SectionHeader.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+        />
+<element id="Panel.SectionHeader.Default.Border2" fg="{{ bg_subtle }}" />
+
+<!-- Panel star ratings -->
+<element id="Panel.StarRating.Default" fg="{{ accent_teal }}" fg2="{{ bg_subtle }}" />
+<element id="Panel.StarRating.Highlight" fg="{{ accent_purple }}" fg2="{{ bg_subtle }}" />
+<element id="Panel.StarRating.Lowlight" fg="{{ accent_teal }}" fg2="{{ bg_subtle }}" />
+
+<!-- Status bar -->
+<element
+            id="Panel.StatusBar.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="Panel.StatusBarControl.Default" fg="{{ fg_dim }}" />
+<element
+            id="Panel.StatusBarInPanel.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Panel.StatusBarControlInPanel.Default" fg="{{ fg_dim }}" />
+<element
+            id="Panel.StatusBarBelowPlayer.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Panel.StatusBarControlBelowPlayer.Default" fg="{{ fg_dim }}" />
+
+<!-- Panel sub-header -->
+<element id="Panel.SubHeader.Default" bg="{{ bg_deep }}" fg="{{ accent_purple }}" />
+
+<!-- Panel tab selector -->
+<element
+            id="Panel.TabSelector.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+        />
+<element
+            id="Panel.TabSelector.Highlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+        />
+<element
+            id="Panel.TabSelector.Lowlight"
+            bg="{{ accent_purple }}"
+            bg2="{{ accent_purple }}"
+            fg="{{ bg_deep }}"
+        />
+
+<!-- Left navigator scrollbar -->
+<element id="LeftNavigator.ScrollBarBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="LeftNavigator.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="LeftNavigator.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="LeftNavigator.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Device settings menus -->
+<element
+            id="DeviceSettings.VerticalMenu.Default"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="DeviceSettings.VerticalMenu.Highlight"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="DeviceSettings.VerticalMenu.Lowlight"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+
+<!-- Radio / AutoDJ panel -->
+<element id="RadioAndAutoDjPanel" bg="{{ bg_deep }}" fg="{{ accent_teal }}" />
+
+<!-- Tabs bar -->
+<element id="TabsBar.Background" bg="{{ bg_deep }}" bdr="{{ bg_base }}" />
+<element id="TabsBar.AltBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element id="TabsBar.Tab.Default" bg="{{ bg_deep }}" fg="{{ fg_dim }}" />
+<element id="TabsBar.Tab.Highlight" fg="{{ accent_purple }}" />
+<element id="TabsBar.BorderLine" bdr="{{ bg_deep }}" />
+<element id="TabsBar.Tab.Separator" bg="{{ bg_deep }}" />
+<element id="TabsBar.TabAddButton.Default" fg="{{ fg_dim }}" bg="0,255,0" />
+<element id="TabsBar.InactiveTabIconMask" bg="{{ bg_elevated | argb(90) }}" bg2="{{ bg_elevated | argb(90) }}" />
+<element
+            id="TabsBar.AltInactiveTabIconMask"
+            bg="{{ bg_base | argb(90) }}"
+            bg2="{{ bg_base | argb(90) }}"
+        />
+<element
+            id="TabsBar.TabInCaptionBar.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="TabsBar.TabInCaptionBar.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_teal }}"
+        />
+<element id="TabsBar.TabInCaptionBar.Separator" bg="{{ bg_deep }}" />
+<element id="TabsBar.TabInCaptionBar.BorderLine" bdr="{{ bg_deep }}" />
+<element
+            id="TabsBar.TabInCaptionBarAddButton.Default"
+            fg="{{ fg_dim }}"
+            bg="0,255,0"
+        />
+<element id="TabsBar.InactiveTabInCaptionIconMask" bg="{{ bg_elevated | argb(125) }}" />
+<element id="CaptionBarIconColorOverride" fg="{{ accent_teal }}" />
+<element
+            id="TabsBar.TabInCaptionBarTop.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="TabsBar.TabInCaptionBarTop.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_teal }}"
+        />
+<element id="TabsBar.TabInCaptionBarTop.Separator" bg="{{ bg_deep }}" />
+<element id="TabsBar.TabInCaptionBarTop.BorderLine" bdr="{{ bg_deep }}" />
+<element
+            id="TabsBar.TabInCaptionBarTopAddButton.Default"
+            fg="{{ fg_dim }}"
+            bg="0,255,0"
+        />
+<element id="TabsBar.InactiveTabInCaptionTopIconMask" bg="{{ bg_elevated | argb(125) }}" />
+<element
+            id="TabsBar.TabInCaptionBarBlended.Default"
+            bg="0,250,0"
+            fg="{{ fg_main }}"
+        />
+<element
+            id="TabsBar.TabInCaptionBarBlended.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+        />
+<element
+            id="TabsBar.TabInCaptionBarBlended.AddButton"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+<element id="TabsBar.TabInCaptionBarBlended.BorderLine" bdr="{{ bg_deep }}" />
+<element id="TabsBar.TabInCaptionBarBlended.Separator" bg="{{ bg_deep }}" />
+<element
+            id="TabsBar.TabInCaptionBarBlended.InactiveTabIconMask"
+            bg="{{ bg_elevated | argb(125) }}"
+        />
+<element
+            id="TabsBar.TabBlended.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+        />
+<element id="TabsBar.TabBlended.Separator" bg="{{ bg_deep }}" />
+<element id="TabsBar.TabBlended.BorderLine" bdr="{{ bg_deep }}" />
+<element id="TabsBarPTop.Background" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element id="TabsBarPTop.AltBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element id="TabsBarPTop.Tab.Default" fg="{{ fg_dim }}" />
+<element
+            id="TabsBarPTop.Tab.Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ accent_teal }}"
+        />
+<element id="TabsBarPTop.BorderLine" bg="{{ bg_deep }}" />
+<element id="TabsBarPTop.Tab.Separator" bg="{{ bg_deep }}" />
+<element id="TabsBarPTop.InactiveTabIconMask" bg="{{ bg_elevated | argb(90) }}" />
+
+<!-- Player star ratings -->
+<element id="Player.StarRating.Default" fg="{{ accent_teal }}" />
+<element id="Player.StarRating.Lowlight" fg="{{ bg_subtle }}" />
+
+<!-- Spectrum & wavebar -->
+<element
+            id="Player.SpectrumVisualiser"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            fg2="{{ accent_cyan }}"
+            bdr="{{ accent_pink }}"
+        />
+<element id="Player.SpectrumVisualiserFill" fg="{{ bg_elevated }}" />
+<element id="Player.Wavebar" bg="{{ bg_deep }}" fg="{{ accent_teal }}" fg2="{{ bg_elevated }}" />
+<element id="Player.Wavebar.Inner" fg="{{ bg_elevated }}" fg2="{{ bg_subtle }}" />
+
+<!-- Volume visualiser -->
+<element id="VolumeVisualiser" bg="{{ bg_deep }}" fg="{{ accent_green }}" fg2="{{ accent_pink }}" />
+<element id="VolumeVisualiserBar" fg="{{ accent_pink }}" />
+<element id="VolumeVisualiserText" fg="{{ fg_dim }}" />
+
+<!-- PlayerFlat (bottom player bar) -->
+<element id="PlayerFlat.Background" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="PlayerFlat.DisplayPanel"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+        />
+<element
+            id="PlayerFlat.ProgressBar"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="PlayerFlat.ProgressBarMiddle" bg="{{ bg_deep }}" />
+<element id="PlayerFlat.ProgressButton" fg="{{ accent_cyan }}" />
+<element id="PlayerFlat.Control.Default" fg="{{ fg_dim }}" />
+<element id="PlayerFlat.Control.Highlight" fg="{{ fg_bright }}" />
+<element id="PlayerFlat.Control.Disabled" fg="{{ bg_subtle }}" />
+<element id="PlayerFlat.TrackPosition" fg="{{ fg_dim }}" />
+<element id="PlayerFlat.VolumeSlideBar" fg="{{ accent_pink }}" />
+<element id="PlayerFlat.VolumeSliderButton" fg="{{ accent_pink }}" />
+<element id="PlayerFlat.VolumeIcon" fg="{{ fg_dim }}" />
+<element id="PlayerFlat.SpectrumDefault" bg="{{ bg_deep }}" />
+<element id="PlayerFlat.SpectrumDead" bg="{{ bg_deep }}" />
+<element id="PlayerFlat.SpectrumLow" bg="{{ accent_teal }}" />
+<element id="PlayerFlat.SpectrumMedium" bg="{{ accent_cyan }}" />
+<element id="PlayerFlat.SpectrumHigh" bg="{{ accent_pink }}" />
+<element id="PlayerFlat.Wavebar" fg="{{ accent_teal }}" fg2="{{ bg_elevated }}" />
+<element id="PlayerFlat.Wavebar.Inner" fg="{{ bg_elevated }}" fg2="{{ bg_subtle }}" />
+<element id="PlayerFlat.StarRating.Default" fg="{{ accent_teal }}" />
+<element id="PlayerFlat.StarRating.Lowlight" fg="{{ bg_subtle }}" />
+<element id="PlayerFlat.NotLovedIcon" fg="{{ bg_subtle }}" />
+<element
+            id="PlayerFlat.MetroButton.Default"
+            bg="{{ bg_elevated | argb(200) }}"
+            bdr="{{ accent_teal | argb(255) }}"
+        />
+<element
+            id="PlayerFlat.MetroButton.Highlight"
+            bg="{{ bg_deep | argb(220) }}"
+            bdr="{{ accent_purple | argb(255) }}"
+        />
+
+<!-- PlayerTopFlat (top player bar) -->
+<element id="PlayerTopFlat.Background" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="PlayerTopFlat.DisplayPanel"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+<element
+            id="PlayerTopFlat.ProgressBar"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            bdr="{{ bg_deep }}"
+        />
+<element id="PlayerTopFlat.ProgressBarMiddle" bg="{{ bg_deep }}" />
+<element id="PlayerTopFlat.ProgressButton" fg="{{ accent_cyan }}" />
+<element id="PlayerTopFlat.Control.Default" fg="{{ fg_dim }}" />
+<element id="PlayerTopFlat.Control.Highlight" fg="{{ fg_bright }}" />
+<element id="PlayerTopFlat.Control.Disabled" fg="{{ bg_subtle }}" />
+<element id="PlayerTopFlat.TrackPosition" fg="{{ fg_dim }}" />
+<element id="PlayerTopFlat.VolumeSlideBar" fg="{{ accent_pink }}" />
+<element id="PlayerTopFlat.VolumeSliderButton" fg="{{ accent_pink }}" />
+<element id="PlayerTopFlat.VolumeIcon" fg="{{ fg_dim }}" />
+<element id="PlayerTopFlat.SpectrumDefault" bg="{{ bg_deep }}" />
+<element id="PlayerTopFlat.SpectrumDead" bg="{{ bg_deep }}" />
+<element id="PlayerTopFlat.SpectrumLow" bg="{{ accent_teal }}" />
+<element id="PlayerTopFlat.SpectrumMedium" bg="{{ accent_cyan }}" />
+<element id="PlayerTopFlat.SpectrumHigh" bg="{{ accent_pink }}" />
+<element id="PlayerTopFlat.Wavebar" fg="{{ accent_teal }}" fg2="{{ bg_elevated }}" />
+<element id="PlayerTopFlat.Wavebar.Inner" fg="{{ bg_elevated }}" fg2="{{ bg_subtle }}" />
+<element id="PlayerTopFlat.StarRating.Default" fg="{{ accent_teal }}" />
+<element id="PlayerTopFlat.StarRating.Lowlight" fg="{{ bg_subtle }}" />
+<element id="PlayerTopFlat.NotLovedIcon" fg="{{ bg_subtle }}" />
+<element
+            id="PlayerTopFlat.MetroButton.Default"
+            bg="{{ bg_elevated | argb(200) }}"
+            bdr="{{ accent_teal | argb(255) }}"
+        />
+<element
+            id="PlayerTopFlat.MetroButton.Highlight"
+            bg="{{ bg_deep | argb(220) }}"
+            bdr="{{ accent_purple | argb(255) }}"
+        />
+
+<!-- Compact player -->
+<element id="Compact.Player.Background" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="Compact.Player.ProgressBar" bg="{{ accent_teal }}" />
+<element id="Compact.Player.Control.Default" fg="{{ fg_dim }}" />
+<element id="Compact.Player.Control.Disabled" fg="{{ bg_subtle }}" />
+<element id="Compact.Player.Control.Highlight" fg="{{ fg_bright }}" />
+<element id="Compact.Player.Wavebar" fg="{{ accent_teal }}" fg2="{{ bg_elevated }}" />
+<element id="Compact.Player.Wavebar.Inner" fg="{{ bg_elevated }}" fg2="{{ bg_subtle }}" />
+<element
+            id="Compact.Player.MetroButton.Default"
+            bg="{{ bg_elevated | argb(200) }}"
+            bdr="{{ accent_teal | argb(255) }}"
+        />
+<element
+            id="Compact.Player.MetroButton.Highlight"
+            bg="{{ bg_deep | argb(220) }}"
+            bdr="{{ accent_purple | argb(255) }}"
+        />
+
+<!-- Sidebar player -->
+<element id="PlayerSidebar.Background" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="PlayerSidebar.Control.Default" fg="{{ fg_dim }}" />
+<element id="PlayerSidebar.Control.Highlight" fg="{{ fg_bright }}" />
+<element id="PlayerSidebar.Control.Disabled" fg="{{ bg_subtle }}" />
+<element id="PlayerSidebar.ProgressBar" bg="{{ bg_deep }}" bdr="{{ bg_deep }}" />
+<element id="PlayerSidebar.ProgressButton" fg="{{ accent_cyan }}" />
+<element id="PlayerSidebar.TrackPosition" fg="{{ fg_dim }}" />
+
+<!-- Mini player -->
+<element
+            id="PlayerMini.Background"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element id="PlayerMini.Control.Default" fg="{{ fg_dim }}" />
+<element id="PlayerMini.Control.Disabled" fg="{{ bg_subtle }}" />
+<element id="PlayerMini.Control.Highlight" fg="{{ fg_bright }}" />
+<element id="PlayerMini.ProgressBar" fg="{{ accent_teal }}" bg="{{ bg_deep }}" />
+<element id="PlayerMini.ProgressButton" fg="{{ accent_cyan }}" />
+<element id="PlayerMini.Spectrum" fg="{{ accent_teal }}" />
+
+<!-- Now Playing list -->
+<element
+            id="NowPlayingList[TrackDetail].ListHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="NowPlayingList[TrackDetail].Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+        />
+<element
+            id="NowPlayingList[TrackDetail].ListAlternating.Default"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_dim }}"
+        />
+<element
+            id="NowPlayingList[TrackDetail].Highlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_bright }}"
+            bdr="{{ bg_base }}"
+        />
+<element
+            id="NowPlayingList[TrackDetail].Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="NowPlayingList[TrackDetail].Disabled" fg="{{ bg_subtle }}" />
+<element
+            id="NowPlayingList[TrackDetail].ListAlternating.Disabled"
+            fg="{{ bg_subtle }}"
+        />
+<element
+            id="NowPlayingList[TrackDetail].ItemSeparatorLine"
+            fg="{{ bg_elevated }}"
+            fg2="{{ bg_elevated }}"
+        />
+<element id="NowPlayingList.ScrollBarBackground" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+<element
+            id="NowPlayingList.ScrollBar.Lowlight"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="NowPlayingList.ScrollBar"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            bdr="{{ bg_deep }}"
+        />
+<element
+            id="NowPlayingList.ScrollBarThumb"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            bdr="{{ accent_teal }}"
+        />
+<element
+            id="NowPlayingList.SequenceInfo"
+            bg="{{ bg_deep }}"
+            fg="{{ accent_purple }}"
+            fg2="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="NowPlayingTrackInfo" bg="{{ bg_deep }}" fg="{{ accent_cyan }}" />
+<element
+            id="NowPlaying[AlbumAndTracks].AlbumSeparatorLine"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+        />
+
+<!-- Now Playing popup -->
+<element
+            id="NowPlayingPopup.Body"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            fg2="{{ fg_dim }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="NowPlayingPopup.Border" bdr="{{ accent_teal }}" />
+
+<!-- Music Explorer -->
+<element
+            id="MusicExplorerHeader"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ accent_teal }}"
+            fg2="{{ fg_dim }}"
+        />
+<element id="MusicExplorerHeaderBar.Default" bg="{{ bg_deep }}" fg="{{ fg_main }}" />
+<element id="MusicExplorerHeaderBar.Lowlight" fg="{{ fg_dim }}" />
+<element id="MusicExplorerHeaderBar.Highlight" fg="{{ fg_bright }}" />
+<element
+            id="MusicExplorerTopTracks"
+            bg="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_deep }}"
+        />
+
+<!-- Cards / Jukebox -->
+<element
+            id="Content[Cards].Body"
+            bg="{{ bg_deep }}"
+            bg2="{{ bg_deep }}"
+            fg="{{ fg_main }}"
+            bdr="{{ bg_base }}"
+        />
+<element id="Content[Cards].Button" fg="{{ accent_purple }}" />
+<element id="Content[Cards].Button.Highlight" fg="{{ fg_bright }}" />
+<element id="Content[Jukebox].SplitterLine" bg="{{ bg_deep }}" bg2="{{ bg_deep }}" />
+
+<!-- Icon color overrides -->
+<element id="IconColourOverride.Default" fg="{{ fg_dim }}" />
+<element id="PlayingIconColourOverride.Default" fg="{{ accent_green }}" />
+<element id="PlayingIconColourOverride.Highlight" fg="{{ accent_teal }}" />
+<element id="PausedIconColourOverride.Default" fg="{{ accent_pink }}" />
+<element id="PausedIconColourOverride.Highlight" fg="{{ accent_pink2 }}" />
+
+
+</colours>
+
+<settings>
+<element id="DefaultIconName">Carbonbee</element>
+<element id="UseModernMenuButton">true</element>
+<element id="MenuButtonSharp">true</element>
+<element id="SlimIcons">false</element>
+<element id="UseNativeButtonTheme">false</element>
+<element id="WindowBorderWidth">1</element>
+<element id="MainPanelMargin.Left">0</element>
+<element id="MainPanelMargin.Right">0</element>
+<element id="MainPanelMargin.Top">0</element>
+<element id="MainPanelMargin.Bottom">0</element>
+<element id="UseArtworkBorders">false</element>
+<element id="JukeboxCardBarWidth">2</element>
+<element id="UseSquareTabCorners">true</element>
+<element id="AllowCenteredTabInCaptionBar">true</element>
+<element id="ScrollBarHighlightMouseOverPanel">true</element>
+<element id="ScrollBarMargin">1</element>
+<element id="ScrollPanelMargin">1</element>
+<element id="ScrollbarNoArrows">true</element>
+<element id="ScrollBarSliderSquare">true</element>
+<element id="PlayerAutoColor">false</element>
+<element id="PlayerInfoCentered">true</element>
+<element id="PlayerMultilineSupported">true</element>
+<element id="PlayerMultilineYAdj">0</element>
+<element id="PlayerMultilineNoHeightAdjustment">false</element>
+<element id="PlayerProgressFractions">false</element>
+</settings>
+
+<images id="Default">
+
+  <!-- AddTabIcon - 16x16 -->
+  <!-- AddTabIconInCaptionBar - 16x16 -->
+  <!-- AlertIcon -->
+  <!-- AudiobooksIcon -->
+  <!-- AutoDjSettingsButton -->
+  <!-- BookmarksIcon -->
+  <!-- CaptionBarIcon -->
+  <!-- CheckTick -->
+  <!-- CheckTickDisabled -->
+  <!-- CheckUnknown -->
+  <!-- ConsolidateButtonsIcon -->
+  <!-- Controls.WebLinkIcon - 16x16 -->
+  <!-- DeleteIcon -->
+  <!-- DeviceReadyIcon -->
+  <!-- DownloadIndicatorIcon -->
+  <!-- DragIcon -->
+  <!-- EditSave -->
+  <!-- FolderIcon -->
+  <!-- FormCloseButton2 - 28x15 -->
+  <!-- FormCloseHighlightButton2 - 28x15 -->
+  <!-- FormMaximiseButton2 - 28x15 -->
+  <!-- FormMaximiseHighlightButton2 - 28x15 -->
+  <!-- FormMinimiseButton2 - 28x15 -->
+  <!-- FormMinimiseHighlightButton2 - 28x15 -->
+  <!-- FormRestoreButton2 - 28x15 -->
+  <!-- FormRestoreHighlightButton2 - 28x15 -->
+  <!-- InboxIcon -->
+  <!-- LargeTick -->
+  <!-- LastFmPluginIcon  - Xxx for the two last.fm plugin icon -->
+  <!-- MusicExplorerIcon -->
+  <!-- MusicLibrary-->
+  <!-- NetworkDriveIcon-->
+  <!-- NoArtwork -->
+  <!-- NotificationIcon -->
+  <!-- NowPlayingIcon -->
+  <!-- OpticalDriveIcon -->
+  <!-- PanelBack -->
+  <!-- PanelBackHighlight -->
+  <!-- PanelBackDisabled -->
+  <!-- PanelForward -->
+  <!-- PanelForwardHighlight -->
+  <!-- PanelForwardDisabled -->
+  <!-- PanelLayout - 28x20 -->
+  <!-- PanelLayoutDisabled - 28x20 -->
+  <!-- PausedIcon.Default - 16x16 -->
+  <!-- PausedIcon.Highlight - 16x16 -->
+  <!-- PDFIndicator  237,28,36 -->
+  <!-- PlayHistoryIcon -->
+  <!-- PlayingIcon.Default - 16x16 -->
+  <!-- PlayingIcon.Highlight - 16x16 -->
+  <!-- PlayingTrack -->
+  <!-- PlaylistAutoDjIcon -->
+  <!-- PlaylistAutoIcon -->
+  <!-- PlaylistDirectoryIcon -->
+  <!-- PlaylistFolder -->
+  <!-- PlaylistIcon -->
+  <!-- PlaylistMixerIcon -->
+  <!-- PlaylistNowPlayingIcon - obsolete, succeeded by NowPlayingIcon  [when both are present in a skin, the last one is used] -->
+  <!-- PodcastsIcon -->
+  <!-- QueueLastIcon - 22x15 -->
+  <!-- RadioIcon -->
+  <!-- RecommendationsIcon -->
+  <!-- RssFeed -->
+  <!-- SearchMenuButton - 26x20 -->
+  <!-- SearchResultsIcon -->
+  <!-- StorageIcon -->
+  <!-- TrackSearchIcon -->
+  <!-- UnknownAlbumIcon -->
+  <!-- UnknownArtist 135x135 -->
+  <!-- UnknownGenre -->
+  <!-- UpcomingConcertsIcon -->
+  <!-- UpcomingReleasesIcon -->
+  <!-- UsbDeviceIcon -->
+  <!-- VideoIcon -->
+  <!-- Visualiser -->
+  <!-- WebBrowserIcon -->
+  <!-- WpdDeviceIcon -->
+  <!-- ZeroRating -->
+
+  <!-- 1x28 - #161616 -->
+<element id="FormBorderTop">
+{{ images.get("FormBorderTop", "") }}
+</element>
+  <!-- 5x28 - #161616 -->
+<element id="FormBorderTopLeft">
+{{ images.get("FormBorderTopLeft", "") }}
+</element>
+  <!-- 5x28 - #161616 -->
+<element id="FormBorderTopRight">
+{{ images.get("FormBorderTopRight", "") }}
+</element>
+  <!-- 4x1 - #161616 -->
+<element id="FormBorderLeft">
+{{ images.get("FormBorderLeft", "") }}
+</element>
+  <!-- 4x1 - #161616 -->
+<element id="FormBorderRight">
+{{ images.get("FormBorderRight", "") }}
+</element>
+  <!-- 4x4 - #161616 -->
+<element id="FormBorderBottomLeft">
+{{ images.get("FormBorderBottomLeft", "") }}
+</element>
+  <!-- 4x4 - #161616 -->
+<element id="FormBorderBottomRight">
+{{ images.get("FormBorderBottomRight", "") }}
+</element>
+  <!-- 1x4 - #161616 -->
+<element id="FormBorderBottom">
+{{ images.get("FormBorderBottom", "") }}
+</element>
+  <!-- 28x15 - 164,96,142 -->
+<element id="FormMinimiseButton">
+{{ images.get("FormMinimiseButton", "") }}
+</element>
+<element id="FormMinimiseHighlightButton">
+{{ images.get("FormMinimiseHighlightButton", "") }}
+</element>
+  <!-- 28x15 - 80,154,8 -->
+<element id="FormRestoreButton">
+{{ images.get("FormRestoreButton", "") }}
+</element>
+<element id="FormRestoreHighlightButton">
+{{ images.get("FormRestoreHighlightButton", "") }}
+</element>
+  <!-- 28x15 - 177,111,37 -->
+<element id="FormCloseButton">
+{{ images.get("FormCloseButton", "") }}
+</element>
+<element id="FormCloseHighlightButton">
+{{ images.get("FormCloseHighlightButton", "") }}
+</element>
+<element id="FormMaximiseButton">
+{{ images.get("FormMaximiseButton", "") }}
+</element>
+<element id="FormMaximiseHighlightButton">
+{{ images.get("FormMaximiseHighlightButton", "") }}
+</element>
+
+  <!-- 204,34,4 -->
+  <!--  trackdetails: loved lowlight: shape and colour -->
+<element id="LastFmLove">
+{{ images.get("LastFmLove", "") }}
+</element>
+
+  <!-- 105,141,151 -->
+  <!-- Trackdetails: only the shape, not the colour. Now playing pop-up: also the colour -->
+  <!-- can get overruled if "IconColourOverride.Default" is active -->
+<element id="LastFmNotLove">
+{{ images.get("LastFmNotLove", "") }}
+</element>
+
+  <!-- 240,20,0 -->
+  <!-- trackdetails: loved highlighted -->
+<element id="LastFmLoveSelected">
+{{ images.get("LastFmLoveSelected", "") }}
+</element>
+
+  <!-- 185,75,2 -->
+  <!-- edit: for xmlc, LastFmLove.png in Images folder? -->
+<element id="PlayerLastFmLove">
+{{ images.get("PlayerLastFmLove", "") }}
+</element>
+
+  <!-- 182,144,127 -->
+  <!-- can get overruled if "IconColourOverride.Default" is active -->
+<element id="PlayerLastFmNotLove">
+{{ images.get("PlayerLastFmNotLove", "") }}
+</element>
+
+  <!-- 179,202,232 -->
+<element id="MiniPlayerLastFmNotLove">
+{{ images.get("MiniPlayerLastFmNotLove", "") }}
+</element>
+
+  <!-- 87,137,207 -->
+<element id="MiniPlayerLastFmLove">
+{{ images.get("MiniPlayerLastFmLove", "") }}
+</element>
+
+  <!-- 232,152,14 -->
+  <!-- not loved highlighted -->
+<element id="MiniPlayerLastFmLoveBright">
+{{ images.get("MiniPlayerLastFmLoveBright", "") }}
+</element>
+<element id="SplashScreen">
+{{ images.get("SplashScreen", "") }}
+</element>
+
+  <!-- FormHelpButton is an obsolete image element, but activate it if you want the skin to be usable with MB v2.x versions -->
+  <!-- <element id="FormHelpButton"> -->
+  <!--        iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAMAAADAkV+TAAAARVBMVEVYn97m8frc6/jY6fe72PLS -->
+  <!--        5fbX6PeSwOmfyOzN4vXi7vmgyOzV5/fW5/fW6Pe61/GDuOfa6vjb6viUwerd6/ihyezU5vbDfO3V -->
+  <!--        AAAAVUlEQVR4Xq3PNw6AMBAF0Z1dJ3Lm/kdFSHS2qTzNL171pUWdbbuqdSVTviy3CP5dDzkm+viu -->
+  <!--        o5e8Icngg0KQYiNwzkcZJ/TnDFbHy5Y6KqxVdHZLmx5T5wF3ozu4UgAAAABJRU5ErkJggg== -->
+  <!--</element> -->
+
+</images>
+
+</root>
