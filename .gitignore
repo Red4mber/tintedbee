@@ -5,3 +5,4 @@ colorschemes/*
 images/*
 !images/SplashScreen.png
 test.png
+__pycache__/
