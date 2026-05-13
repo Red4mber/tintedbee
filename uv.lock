@@ -323,21 +323,16 @@ name = "tinted-bee"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "fonttools" },
     { name = "jinja2" },
     { name = "pillow" },
     { name = "pyyaml" },
 ]
 
-[package.optional-dependencies]
-dev = [
-    { name = "fonttools" },
-]
-
 [package.metadata]
 requires-dist = [
-    { name = "fonttools", marker = "extra == 'dev'" },
+    { name = "fonttools", specifier = ">=4.0" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "pillow", specifier = ">=10.0" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
-provides-extras = ["dev"]

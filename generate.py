@@ -71,48 +71,48 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".bmp"}
 # Elements with documented strict pixel dimensions.
 # images.get() warns and resizes user files that don't match.
 REQUIRED_SIZES: dict[str, tuple[int, int]] = {
-    "FormBorderTop":              (1,  28),
-    "FormBorderTopLeft":          (5,  28),
-    "FormBorderTopRight":         (5,  28),
-    "FormBorderLeft":             (4,  1),
-    "FormBorderRight":            (4,  1),
-    "FormBorderBottomLeft":       (4,  4),
-    "FormBorderBottomRight":      (4,  4),
-    "FormBorderBottom":           (1,  4),
-    "PanelLayout":                (28, 20),
-    "PanelLayoutDisabled":        (28, 20),
-    "AudiobooksIcon":             (16, 16),
-    "BookmarksIcon":              (16, 16),
-    "DownloadsIcon":              (16, 16),
-    "EditSave":                   (16, 16),
-    "InboxIcon":                  (16, 16),
-    "MiniPlayerNowPlaying":       (16, 16),
+    "FormBorderTop": (1, 28),
+    "FormBorderTopLeft": (5, 28),
+    "FormBorderTopRight": (5, 28),
+    "FormBorderLeft": (4, 1),
+    "FormBorderRight": (4, 1),
+    "FormBorderBottomLeft": (4, 4),
+    "FormBorderBottomRight": (4, 4),
+    "FormBorderBottom": (1, 4),
+    "PanelLayout": (28, 20),
+    "PanelLayoutDisabled": (28, 20),
+    "AudiobooksIcon": (16, 16),
+    "BookmarksIcon": (16, 16),
+    "DownloadsIcon": (16, 16),
+    "EditSave": (16, 16),
+    "InboxIcon": (16, 16),
+    "MiniPlayerNowPlaying": (16, 16),
     "MiniPlayerNowPlayingBright": (16, 16),
-    "MusicLibrary":               (16, 16),
-    "MusicLibraryInTab":          (16, 16),
-    "PanelBack":                  (16, 16),
-    "PanelBackDisabled":          (16, 16),
-    "PanelBookmark":              (16, 16),
-    "PanelForward":               (16, 16),
-    "PanelForwardDisabled":       (16, 16),
-    "PanelNewTab":                (16, 16),
-    "PanelRefresh":               (16, 16),
-    "PanelStop":                  (16, 16),
-    "PlayHistoryIcon":            (16, 16),
-    "PlayingTrack":               (16, 16),
-    "PlayingTrackInTab":          (16, 16),
-    "PlaylistAutoIcon":           (16, 16),
-    "PlaylistAutoDjIcon":         (16, 16),
-    "PlaylistIcon":               (16, 16),
-    "PlaylistMixerIcon":          (16, 16),
-    "PlaylistNowPlayingIcon":     (16, 16),
-    "PodcastsIcon":               (16, 16),
-    "RadioIcon":                  (16, 16),
-    "SearchResultsIcon":          (16, 16),
-    "TrackSearchIcon":            (16, 16),
-    "UpcomingReleasesIcon":       (16, 16),
-    "VideoIcon":                  (16, 16),
-    "Visualiser":                 (16, 16),
+    "MusicLibrary": (16, 16),
+    "MusicLibraryInTab": (16, 16),
+    "PanelBack": (16, 16),
+    "PanelBackDisabled": (16, 16),
+    "PanelBookmark": (16, 16),
+    "PanelForward": (16, 16),
+    "PanelForwardDisabled": (16, 16),
+    "PanelNewTab": (16, 16),
+    "PanelRefresh": (16, 16),
+    "PanelStop": (16, 16),
+    "PlayHistoryIcon": (16, 16),
+    "PlayingTrack": (16, 16),
+    "PlayingTrackInTab": (16, 16),
+    "PlaylistAutoIcon": (16, 16),
+    "PlaylistAutoDjIcon": (16, 16),
+    "PlaylistIcon": (16, 16),
+    "PlaylistMixerIcon": (16, 16),
+    "PlaylistNowPlayingIcon": (16, 16),
+    "PodcastsIcon": (16, 16),
+    "RadioIcon": (16, 16),
+    "SearchResultsIcon": (16, 16),
+    "TrackSearchIcon": (16, 16),
+    "UpcomingReleasesIcon": (16, 16),
+    "VideoIcon": (16, 16),
+    "Visualiser": (16, 16),
 }
 
 
@@ -134,13 +134,18 @@ def _resolve_font(arg: str | None) -> str:
         try:
             out = subprocess.run(
                 ["fc-match", f"{arg}:fontformat=TrueType", "--format=%{file}"],
-                capture_output=True, text=True, check=True,
+                capture_output=True,
+                text=True,
+                check=True,
             ).stdout.strip()
             if out and Path(out).exists():
                 return out
         except (subprocess.CalledProcessError, FileNotFoundError):
             pass
-        print(f"Warning: font '{arg}' not found, falling back to auto-detect", file=sys.stderr)
+        print(
+            f"Warning: font '{arg}' not found, falling back to auto-detect",
+            file=sys.stderr,
+        )
 
     for candidate in _NERD_FONT_CANDIDATES:
         if Path(candidate).exists():
@@ -155,11 +160,18 @@ def _resolve_font(arg: str | None) -> str:
 
 # ── ImageRenderer ──────────────────────────────────────────────────────────────
 
+
 class ImageRenderer:
     """Passed as `images` into the Jinja2 template context."""
 
-    def __init__(self, images_dir: Path, default_font_path: str):
+    def __init__(
+        self,
+        images_dir: Path,
+        default_font_path: str,
+        glyph_map: dict[str, str],
+    ):
         self._font_path = default_font_path
+        self._glyph_map = glyph_map
         self._cache: dict = {}
         self._user_files: dict[str, Path] = {}
 
@@ -204,6 +216,7 @@ class ImageRenderer:
         size: tuple[int, int] = (16, 16),
     ) -> str:
         """Render a NerdFont glyph onto a transparent RGBA canvas."""
+        glyph = _resolve_glyph(glyph, self._glyph_map)
         font_path = _resolve_font(font) if font else self._font_path
         key = ("gen", glyph, color, font_path, size)
         if key in self._cache:
@@ -260,64 +273,68 @@ def render(template_path: str, colors: dict, images: ImageRenderer) -> str:
     return env.get_template(p.name).render(**colors, images=images)
 
 
-# ── Font test ──────────────────────────────────────────────────────────────────
+# ── Glyph resolution ────────────────────────────────────────────────────────────────────────────────
 
-# Planned FA4.7 glyphs, label → char. Used by --test-font before the template
-# has images.generate() calls, and as a reference for template authoring.
-_PLANNED_GLYPHS: dict[str, str] = {
-    "heart":          "",  # fa-heart
-    "heart-o":        "",  # fa-heart-o
-    "times":          "",  # fa-times (close ×)
-    "minus":          "",  # fa-minus
-    "win-max":        "",  # fa-window-maximize
-    "win-restore":    "",  # fa-window-restore
-    "question":       "",  # fa-question-circle
-    "angle-left":     "",  # fa-angle-left
-    "angle-right":    "",  # fa-angle-right
-    "stop":           "",  # fa-stop
-    "refresh":        "",  # fa-refresh
-    "plus":           "",  # fa-plus
-    "bookmark":       "",  # fa-bookmark
-    "th":             "",  # fa-th (grid)
-    "music":          "",  # fa-music
-    "headphones":     "",  # fa-headphones
-    "download":       "",  # fa-download
-    "inbox":          "",  # fa-inbox
-    "history":        "",  # fa-history
-    "list":           "",  # fa-list
-    "random":         "",  # fa-random (shuffle)
-    "play":           "",  # fa-play
-    "podcast":        "",  # fa-podcast
-    "radio-tower":    "",  # fa-broadcast-tower
-    "search":         "",  # fa-search
-    "calendar":       "",  # fa-calendar
-    "video":          "",  # fa-video-camera
-    "save":           "",  # fa-save (floppy)
-    "check":          "",  # fa-check
-    "spinner":        "",  # fa-spinner
-    "user":           "",  # fa-user
-}
+
+def _build_glyph_map(font_path: str) -> dict[str, str]:
+    """Return {glyph_name: char} for every named glyph in the font's cmap."""
+    from fontTools.ttLib import TTFont
+    font = TTFont(font_path, lazy=True)
+    cmap = font.getBestCmap()
+    return {name: chr(cp) for cp, name in cmap.items()}
+
+
+def _resolve_glyph(glyph: str, glyph_map: dict[str, str]) -> str:
+    """Resolve a glyph to a Unicode character.
+
+    Accepted forms:
+      "fa-heart"        — glyph name from the font's cmap
+      "\\uf004"         — \\uXXXX / \\UXXXXXXXX escape (as written in a template)
+      "U+F004"          — U+XXXX hex notation
+      any single char   — passed through unchanged
+    """
+    if glyph in glyph_map:
+        return glyph_map[glyph]
+    m = re.match(r"^\\[uU]([0-9a-fA-F]{4,8})$", glyph)
+    if m:
+        return chr(int(m.group(1), 16))
+    m = re.match(r"^[uU]\+([0-9a-fA-F]{4,6})$", glyph)
+    if m:
+        return chr(int(m.group(1), 16))
+    return glyph
+
+
+# ── Font test ──────────────────────────────────────────────────────────────────
 
 
 def render_font_test(
-    template_path: str, font_path: str, colors: dict, out_path: str
+    template_path: str,
+    font_path: str,
+    glyph_map: dict[str, str],
+    colors: dict,
+    out_path: str,
 ) -> None:
-    """Render a preview grid of glyphs.
-
-    Uses glyphs found via images.generate() in the template when available,
-    otherwise falls back to _PLANNED_GLYPHS.
-    """
+    """Render a preview grid of every unique (glyph, color) pair in the template."""
     from PIL import Image, ImageDraw, ImageFont
 
     content = Path(template_path).read_text(encoding="utf-8")
-    template_glyphs = sorted(set(re.findall(r'images\.generate\("([^"]+)"', content)))
+    pairs = re.findall(r'images\.generate\("([^"]+)",\s*(\w+)', content)
 
-    if template_glyphs:
-        glyph_items = [(g, g) for g in template_glyphs]
-    else:
-        glyph_items = [(label, ch) for label, ch in _PLANNED_GLYPHS.items()]
+    if not pairs:
+        print("No images.generate() calls found in template.", file=sys.stderr)
+        raise SystemExit(1)
 
-    cell_w, cell_h = 56, 56
+    seen: set[tuple[str, str]] = set()
+    glyph_items: list[tuple[str, str, str]] = []  # (label, char, rgb)
+    for name, color_var in pairs:
+        key = (name, color_var)
+        if key not in seen:
+            seen.add(key)
+            char = _resolve_glyph(name, glyph_map)
+            rgb = colors.get(color_var, colors.get("fg_main", "200,200,200"))
+            glyph_items.append((name, char, rgb))
+
+    cell_w, cell_h = 64, 56
     label_h = 14
     cols = 8
     rows = (len(glyph_items) + cols - 1) // cols
@@ -325,9 +342,8 @@ def render_font_test(
     img_h = rows * (cell_h + label_h) + 8
 
     bg = colors.get("bg_deep", "30,30,30")
-    fg = colors.get("fg_main", "200,200,200")
     r_bg, g_bg, b_bg = map(int, bg.split(","))
-    r_fg, g_fg, b_fg = map(int, fg.split(","))
+    label_rgb = tuple(map(int, colors.get("fg_dim", "100,100,100").split(",")))
 
     img = Image.new("RGB", (img_w, img_h), (r_bg, g_bg, b_bg))
     draw = ImageDraw.Draw(img)
@@ -337,21 +353,29 @@ def render_font_test(
     except Exception:
         label_font = ImageFont.load_default()
 
-    for i, (label, glyph) in enumerate(glyph_items):
+    for i, (label, glyph, rgb) in enumerate(glyph_items):
         col = i % cols
         row = i // cols
         cx = col * cell_w
         cy = row * (cell_h + label_h)
 
+        r, g, b = map(int, rgb.split(","))
         bbox = draw.textbbox((0, 0), glyph, font=glyph_font)
         gx = cx + (cell_w - (bbox[2] - bbox[0])) // 2 - bbox[0]
         gy = cy + (cell_h - (bbox[3] - bbox[1])) // 2 - bbox[1]
-        draw.text((gx, gy), glyph, fill=(r_fg, g_fg, b_fg), font=glyph_font)
+        draw.text((gx, gy), glyph, fill=(r, g, b, 255), font=glyph_font)
 
-        draw.text((cx + 2, cy + cell_h + 1), label[:10], fill=(r_fg, g_fg, b_fg), font=label_font)
+        # strip common prefix for a compact label
+        short = label.split("-", 1)[-1] if "-" in label else label
+        draw.text(
+            (cx + 2, cy + cell_h + 1),
+            short[:12],
+            fill=label_rgb,
+            font=label_font,
+        )
 
     img.save(out_path)
-    print(f"Font test → {out_path}  ({len(glyph_items)} glyphs)", file=sys.stderr)
+    print(f"Font preview → {out_path} ({len(glyph_items)} glyphs)", file=sys.stderr)
 
 
 # ── Template extraction ────────────────────────────────────────────────────────
@@ -448,12 +472,13 @@ def main() -> None:
         return
 
     font_path = _resolve_font(args.font)
+    glyph_map = _build_glyph_map(font_path)
 
     if args.test_font:
-        render_font_test(args.template, font_path, colors, args.test_font)
+        render_font_test(args.template, font_path, glyph_map, colors, args.test_font)
         return
 
-    images = ImageRenderer(Path(args.images), font_path)
+    images = ImageRenderer(Path(args.images), font_path, glyph_map)
     result = render(args.template, colors, images)
 
     if args.output == "-":
